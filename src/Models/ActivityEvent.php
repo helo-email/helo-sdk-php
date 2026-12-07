@@ -7,6 +7,7 @@ namespace HeloEmail\Sdk\Models;
 final class ActivityEvent
 {
     public function __construct(
+        public readonly string $eventId,
         public readonly string $messageId,
         public readonly string $channelId,
         public readonly MailType|string $mailType,
@@ -33,6 +34,7 @@ final class ActivityEvent
     public static function fromArray(array $data): self
     {
         return new self(
+            eventId: $data['eventId'],
             messageId: $data['messageId'],
             channelId: $data['channelId'],
             mailType: MailType::tryFrom($data['mailType']) ?? $data['mailType'],

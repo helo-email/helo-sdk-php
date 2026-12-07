@@ -33,6 +33,7 @@ final class ActivityResource
     public function listEvents(
         ?string $channelId = null,
         ?string $messageId = null,
+        ?string $cursor = null,
         ?int $after = null,
         ?string $startDate = null,
         ?string $endDate = null,
@@ -49,6 +50,7 @@ final class ActivityResource
             query: [
                 'channelId' => $channelId,
                 'messageId' => $messageId,
+                'cursor' => $cursor,
                 'after' => $after,
                 'startDate' => $startDate,
                 'endDate' => $endDate,
@@ -74,6 +76,7 @@ final class ActivityResource
      */
     public function listMessages(
         ?string $channelId = null,
+        ?string $cursor = null,
         ?int $after = null,
         ?string $startDate = null,
         ?string $endDate = null,
@@ -89,6 +92,7 @@ final class ActivityResource
             '/activity/messages',
             query: [
                 'channelId' => $channelId,
+                'cursor' => $cursor,
                 'after' => $after,
                 'startDate' => $startDate,
                 'endDate' => $endDate,

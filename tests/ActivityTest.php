@@ -14,10 +14,12 @@ final class ActivityTest extends TestCase
     public function testListEvents(): void
     {
         $client = $this->client(self::json([
+            'cursor' => 'example',
             'after' => 1,
             'totalCount' => 1.5,
             'results' => [
                 [
+                    'eventId' => '550e8400-e29b-41d4-a716-446655440000',
                     'messageId' => '550e8400-e29b-41d4-a716-446655440000',
                     'channelId' => '550e8400-e29b-41d4-a716-446655440000',
                     'mailType' => 'transactional',
@@ -44,6 +46,7 @@ final class ActivityTest extends TestCase
     public function testListMessages(): void
     {
         $client = $this->client(self::json([
+            'cursor' => 'example',
             'after' => 1,
             'totalCount' => 1.5,
             'results' => [
@@ -104,6 +107,7 @@ final class ActivityTest extends TestCase
             'tracking' => ['links' => true, 'opens' => true],
             'events' => [
                 [
+                    'eventId' => '550e8400-e29b-41d4-a716-446655440000',
                     'eventType' => 'accepted',
                     'timestamp' => '2024-01-01T00:00:00Z',
                     'recipients' => ['example'],

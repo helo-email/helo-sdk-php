@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0
+
+- **Breaking**: Activity list endpoints now take a `cursor` pagination parameter (replaces `after` parameter, which deprecated).
+- Added `eventId` to activity events response (a stable, unique identifier for each event).
+
 ## 1.3.0
 
 - Added `validation` parameter to batch sending requests, allowing control over the processing behaviour of partial failures.
