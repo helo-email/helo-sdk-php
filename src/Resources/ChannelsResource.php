@@ -10,6 +10,7 @@ use HeloEmail\Sdk\Internal\HttpClient;
 use HeloEmail\Sdk\Models\ChannelDetailsResponse;
 use HeloEmail\Sdk\Models\DeliveryType;
 use HeloEmail\Sdk\Models\PaginationResultOfChannelBasicResponse;
+use HeloEmail\Sdk\Models\UnsubscribeMode;
 
 final class ChannelsResource
 {
@@ -60,6 +61,7 @@ final class ChannelsResource
         string $name,
         DeliveryType $deliveryType,
         ?array $tracking = null,
+        ?UnsubscribeMode $unsubscribeMode = null,
     ): ChannelDetailsResponse {
         $data = $this->http->request(
             'POST',
@@ -68,6 +70,7 @@ final class ChannelsResource
                 'name' => $name,
                 'deliveryType' => $deliveryType,
                 'tracking' => $tracking,
+                'unsubscribeMode' => $unsubscribeMode,
             ],
             objects: ['tracking'],
         );
@@ -105,6 +108,7 @@ final class ChannelsResource
         ?string $name = null,
         ?DeliveryType $deliveryType = null,
         ?array $tracking = null,
+        ?UnsubscribeMode $unsubscribeMode = null,
     ): ChannelDetailsResponse {
         $data = $this->http->request(
             'PATCH',
@@ -113,6 +117,7 @@ final class ChannelsResource
                 'name' => $name,
                 'deliveryType' => $deliveryType,
                 'tracking' => $tracking,
+                'unsubscribeMode' => $unsubscribeMode,
             ],
             objects: ['tracking'],
         );

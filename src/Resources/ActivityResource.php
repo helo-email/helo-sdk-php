@@ -22,7 +22,7 @@ final class ActivityResource
     }
 
     /**
-     * List activity events
+     * List events
      *
      * @param list<string>|null $tags
      * @param list<EventType>|null $eventTypes

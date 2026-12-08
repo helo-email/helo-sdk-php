@@ -33,6 +33,7 @@ Creates a new communication channel for organizing and routing messages.
 ```php Channels_create
 use HeloEmail\Sdk\Helo;
 use HeloEmail\Sdk\Models\DeliveryType;
+use HeloEmail\Sdk\Models\UnsubscribeMode;
 
 $helo = new Helo(); // reads HELO_API_KEY from the environment
 
@@ -40,6 +41,7 @@ $channelDetails = $helo->channels->create(
     name: 'test-name',
     deliveryType: DeliveryType::Live,
     tracking: ['links' => true, 'opens' => true],
+    unsubscribeMode: UnsubscribeMode::Helo,
 );
 ```
 
@@ -66,6 +68,7 @@ Modifies an existing channel by ID.
 ```php Channels_update
 use HeloEmail\Sdk\Helo;
 use HeloEmail\Sdk\Models\DeliveryType;
+use HeloEmail\Sdk\Models\UnsubscribeMode;
 
 $helo = new Helo(); // reads HELO_API_KEY from the environment
 
@@ -74,6 +77,7 @@ $channelDetails = $helo->channels->update(
     name: 'test-name',
     deliveryType: DeliveryType::Live,
     tracking: ['links' => true, 'opens' => true],
+    unsubscribeMode: UnsubscribeMode::Helo,
 );
 ```
 

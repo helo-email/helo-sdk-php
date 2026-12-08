@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0
+
+- Added `unsubscribeMode` to channels.
+
 ## 2.0.0
 
 - **Breaking**: Activity list endpoints now take a `cursor` pagination parameter (replaces `after` parameter, which deprecated).

@@ -234,6 +234,7 @@ final class ClientTest extends \PHPUnit\Framework\TestCase
             'createdAt' => '2024-01-01T00:00:00Z',
             'updatedAt' => '2024-01-01T00:00:00Z',
             'tracking' => ['links' => true, 'opens' => true],
+            'unsubscribeMode' => 'helo',
         ];
         $data['deliveryType'] = 'added-later';
 

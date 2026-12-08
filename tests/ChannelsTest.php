@@ -8,6 +8,7 @@ use GuzzleHttp\Psr7\Response;
 use HeloEmail\Sdk\Models\ChannelDetailsResponse;
 use HeloEmail\Sdk\Models\DeliveryType;
 use HeloEmail\Sdk\Models\PaginationResultOfChannelBasicResponse;
+use HeloEmail\Sdk\Models\UnsubscribeMode;
 
 final class ChannelsTest extends TestCase
 {
@@ -42,12 +43,14 @@ final class ChannelsTest extends TestCase
             'createdAt' => '2024-01-01T00:00:00Z',
             'updatedAt' => '2024-01-01T00:00:00Z',
             'tracking' => ['links' => true, 'opens' => true],
+            'unsubscribeMode' => 'helo',
         ]));
 
         $result = $client->channels->create(
             name: 'test-name',
             deliveryType: DeliveryType::Live,
             tracking: ['links' => true, 'opens' => true],
+            unsubscribeMode: UnsubscribeMode::Helo,
         );
 
         $request = $this->lastRequest();
@@ -58,6 +61,7 @@ final class ChannelsTest extends TestCase
             'name' => 'test-name',
             'deliveryType' => DeliveryType::Live,
             'tracking' => ['links' => true, 'opens' => true],
+            'unsubscribeMode' => UnsubscribeMode::Helo,
         ]), true),
             json_decode((string) $request->getBody(), true),
         );
@@ -73,6 +77,7 @@ final class ChannelsTest extends TestCase
             'createdAt' => '2024-01-01T00:00:00Z',
             'updatedAt' => '2024-01-01T00:00:00Z',
             'tracking' => ['links' => true, 'opens' => true],
+            'unsubscribeMode' => 'helo',
         ]));
 
         $result = $client->channels->retrieve(
@@ -94,6 +99,7 @@ final class ChannelsTest extends TestCase
             'createdAt' => '2024-01-01T00:00:00Z',
             'updatedAt' => '2024-01-01T00:00:00Z',
             'tracking' => ['links' => true, 'opens' => true],
+            'unsubscribeMode' => 'helo',
         ]));
 
         $result = $client->channels->update(
@@ -101,6 +107,7 @@ final class ChannelsTest extends TestCase
             name: 'test-name',
             deliveryType: DeliveryType::Live,
             tracking: ['links' => true, 'opens' => true],
+            unsubscribeMode: UnsubscribeMode::Helo,
         );
 
         $request = $this->lastRequest();
@@ -111,6 +118,7 @@ final class ChannelsTest extends TestCase
             'name' => 'test-name',
             'deliveryType' => DeliveryType::Live,
             'tracking' => ['links' => true, 'opens' => true],
+            'unsubscribeMode' => UnsubscribeMode::Helo,
         ]), true),
             json_decode((string) $request->getBody(), true),
         );

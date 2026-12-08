@@ -17,6 +17,7 @@ final class ChannelDetailsResponse
         /** When the channel was last updated. */
         public readonly ?\DateTimeImmutable $updatedAt = null,
         public readonly ?ChannelTracking $tracking = null,
+        public readonly UnsubscribeMode|string|null $unsubscribeMode = null,
     ) {
     }
 
@@ -34,6 +35,7 @@ final class ChannelDetailsResponse
             createdAt: isset($data['createdAt']) ? new \DateTimeImmutable($data['createdAt']) : null,
             updatedAt: isset($data['updatedAt']) ? new \DateTimeImmutable($data['updatedAt']) : null,
             tracking: isset($data['tracking']) ? ChannelTracking::fromArray($data['tracking']) : null,
+            unsubscribeMode: isset($data['unsubscribeMode']) ? UnsubscribeMode::tryFrom($data['unsubscribeMode']) ?? $data['unsubscribeMode'] : null,
         );
     }
 }
