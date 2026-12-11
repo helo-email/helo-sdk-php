@@ -84,6 +84,7 @@ Sends a broadcast of multiple messages for marketing or announcement purposes.
 ```php Sending_sendBroadcast
 use HeloEmail\Sdk\Helo;
 use HeloEmail\Sdk\Models\AttachmentDisposition;
+use HeloEmail\Sdk\Models\TemplateMode;
 
 $helo = new Helo(); // reads HELO_API_KEY from the environment
 
@@ -94,6 +95,7 @@ $sendBroadcast = $helo->sending->sendBroadcast(
         'html' => '<html><body><h1>Hi {{name}}.</h1><p>This is a broadcast, delivered with <3 by Helo.</p></body></html>',
         'text' => 'Hi {{name}}. This is a broadcast, delivered with <3 by Helo.',
         'inlineStyles' => true,
+        'mode' => TemplateMode::Liquid,
     ],
     messages: [['to' => [['email' => 'test@example.com', 'name' => 'test-name']], 'tags' => ['test-tag']]],
     replyTo: [['email' => 'test@example.com', 'name' => 'test-name']],

@@ -10,6 +10,7 @@ use HeloEmail\Sdk\Models\BatchValidationMode;
 use HeloEmail\Sdk\Models\SendBroadcastResponse;
 use HeloEmail\Sdk\Models\SendMessageAcceptedResponse;
 use HeloEmail\Sdk\Models\SendMessageBatchResponse;
+use HeloEmail\Sdk\Models\TemplateMode;
 
 final class SendingTest extends TestCase
 {
@@ -224,6 +225,7 @@ final class SendingTest extends TestCase
                 'html' => '<html><body><h1>Hi {{name}}.</h1><p>This is a broadcast, delivered with <3 by Helo.</p></body></html>',
                 'text' => 'Hi {{name}}. This is a broadcast, delivered with <3 by Helo.',
                 'inlineStyles' => true,
+                'mode' => TemplateMode::Liquid,
             ],
             messages: [
                 [
@@ -260,6 +262,7 @@ final class SendingTest extends TestCase
                 'html' => '<html><body><h1>Hi {{name}}.</h1><p>This is a broadcast, delivered with <3 by Helo.</p></body></html>',
                 'text' => 'Hi {{name}}. This is a broadcast, delivered with <3 by Helo.',
                 'inlineStyles' => true,
+                'mode' => TemplateMode::Liquid,
             ],
             'messages' => [
                 [
@@ -300,6 +303,7 @@ final class SendingTest extends TestCase
                 'html' => '<html><body><h1>Hi {{name}}.</h1><p>This is a broadcast, delivered with <3 by Helo.</p></body></html>',
                 'text' => 'Hi {{name}}. This is a broadcast, delivered with <3 by Helo.',
                 'inlineStyles' => true,
+                'mode' => TemplateMode::Liquid,
             ],
             messages: [
                 [
